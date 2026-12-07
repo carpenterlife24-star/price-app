@@ -1,185 +1,257 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="EZ Price">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EZ Price">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2f5d34">
+<meta name="format-detection" content="telephone=no">
 <title>EasyStumps Price Sheet</title>
 <style>
-body{font-family:-apple-system,system-ui,sans-serif;margin:0;background:#f4f5f2;color:#1b1f1a}
-header{background:#2f5d34;color:#fff;padding:16px 18px}
-header h1{margin:0;font-size:20px} header p{margin:4px 0 0;font-size:13px;opacity:.85}
-main{padding:14px;max-width:560px;margin:auto}
-.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
-input,select{width:100%;box-sizing:border-box;font-size:18px;padding:10px;border:1px solid #ccc;border-radius:10px}
-.guys{display:flex;flex-wrap:wrap;gap:6px}
-.guys button{flex:1 0 28%;font-size:16px;padding:10px;border:1px solid #2f5d34;background:#fff;color:#2f5d34;border-radius:10px}
-.guys button.on{background:#2f5d34;color:#fff}
-.sat{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:16px}
-.sat input{width:24px;height:24px}
-.total{text-align:center}.total .big{font-size:42px;font-weight:800;color:#2f5d34}
-table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px 2px;border-bottom:1px solid #eee}td:last-child{text-align:right}
-.note{font-size:13px;color:#555}
-.cost-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;padding:0;margin:0;font:inherit;font-size:16px;font-weight:700;color:#1b1f1a;cursor:pointer;text-align:left}
-.cost-toggle .chev{font-size:12px;color:#2f5d34}
-.cost-body{display:none;margin-top:10px}
-.cost-body.open{display:block}
-.crew-pick{display:flex;gap:6px;flex-wrap:wrap}
-.crew-pick button{flex:1 0 28%;font-size:14px;padding:10px 8px;border:1px solid #2f5d34;background:#fff;color:#2f5d34;border-radius:10px;line-height:1.25}
-.crew-pick button.on{background:#2f5d34;color:#fff}
-.crew-pick button small{display:block;font-size:11px;font-weight:400;opacity:.85;margin-top:2px}
-.people{margin:8px 0 0}
-.people label{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:400;margin:0;padding:8px 0;border-bottom:1px solid #eee}
-.people input{width:22px;height:22px;flex:0 0 22px;padding:0}
-.people .nm{flex:1}
-.people .rt{color:#555;font-size:13px}
-.sugg{margin-top:10px;padding:10px 12px;background:#eef6ef;border-radius:10px;text-align:center}
-.sugg .lbl{font-size:13px;font-weight:600;color:#2f5d34}
-.sugg .amt{font-size:28px;font-weight:800;color:#2f5d34;margin-top:2px}
-.sugg .alt{font-size:12px;color:#555;margin-top:4px}
-.neg{color:#b42318!important;font-weight:700}
-.hidden{display:none}
+:root{--green:#2f5d34;--soft:#eef6ef;--bg:#f4f5f2;--text:#1b1f1a;--muted:#555;--line:#e6e8e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;min-height:100%}
+body{font-family:-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;min-height:100dvh}
+button,input{font:inherit;color:inherit}
+button{touch-action:manipulation;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+header{background:var(--green);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 14px;flex:0 0 auto}
+header h1{margin:0;font-size:20px;letter-spacing:-.02em}
+header p{margin:4px 0 0;font-size:13px;opacity:.85}
+.dots{display:flex;gap:6px;margin-top:12px}
+.dots i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
+.dots i.on{background:#fff}
+main{flex:1;padding:14px 16px 0;max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column}
+.step{display:none;flex:1;flex-direction:column;min-height:0}
+.step.on{display:flex}
+.q{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.2;margin:4px 0 8px}
+.hint{font-size:15px;color:var(--muted);margin:0 0 14px;line-height:1.4}
+.guys{display:flex;flex-direction:column;gap:8px}
+.guys button{width:100%;min-height:56px;padding:10px 14px;font-size:17px;font-weight:700;text-align:left;border:2px solid var(--green);background:#fff;color:var(--green);border-radius:14px}
+.guys button.on{background:var(--green);color:#fff}
+.hr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hr-grid button{min-height:76px;font-size:22px;font-weight:800;border:2px solid var(--green);background:#fff;color:var(--green);border-radius:16px;line-height:1.2}
+.hr-grid button small{display:block;font-size:12px;font-weight:600;margin-top:2px;opacity:.75}
+.hr-grid button.on{background:var(--green);color:#fff}
+.hours{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px;margin-top:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hours .stepbtn{width:56px;height:56px;border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:14px;font-size:28px;font-weight:600;line-height:1}
+.hours .val{flex:1;text-align:center;font-size:28px;font-weight:800;color:var(--green)}
+.choice{display:flex;flex-direction:column;gap:10px}
+.choice button{min-height:72px;font-size:20px;font-weight:700;border:2px solid var(--green);background:#fff;color:var(--green);border-radius:16px;text-align:left;padding:16px 18px}
+.choice button small{display:block;font-size:13px;font-weight:500;opacity:.8;margin-top:2px}
+.choice button.on{background:var(--green);color:#fff}
+.fees{display:none;background:#fff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.fees.open{display:block}
+.fees label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+.fees input{width:100%;font-size:18px;padding:12px;border:1px solid #ccc;border-radius:10px;background:#fff}
+.chip{min-height:44px;padding:0 14px;border:1.5px solid #c5cdc4;background:#fff;color:var(--text);border-radius:22px;font-size:15px;font-weight:600}
+.chip.on{border-color:var(--green);background:var(--soft);color:var(--green)}
+.nav{display:flex;gap:10px;margin-top:auto;padding:16px 0 calc(16px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+.nav button{flex:1;min-height:56px;font-size:18px;font-weight:700;border:0;border-radius:14px}
+.nav .back{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.nav .next{background:var(--green);color:#fff}
+.nav .next:disabled{opacity:.4;cursor:not-allowed}
+.recap{text-align:center;font-size:15px;font-weight:600;color:var(--muted);margin:0 0 10px}
+.price{background:#fff;border-radius:20px;padding:20px 16px 16px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:12px}
+.price .lbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.price .big{font-size:52px;font-weight:800;color:var(--green);letter-spacing:-.03em;line-height:1.1;margin:6px 0 2px}
+.rate-card{background:#fff;border-radius:16px;padding:16px 14px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:12px;text-align:center}
+.rate-card .rate{font-size:28px;font-weight:800;color:var(--green);letter-spacing:-.02em}
+.rate-card .cap{font-size:13px;color:var(--muted);margin-top:2px}
+.margin-card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:12px}
+.margin-card label{display:block;font-size:13px;font-weight:600;margin:0 0 4px}
+.margin-card input{width:100%;font-size:22px;font-weight:700;padding:10px 12px;border:1px solid #ccc;border-radius:10px;background:#fff}
+table.lines{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;text-align:left}
+table.lines td{padding:5px 2px;border-top:1px solid var(--line);color:#333}
+table.lines td:last-child{text-align:right;font-weight:600}
+.foot{font-size:13px;color:var(--muted);padding:4px 2px 8px;line-height:1.45}
 </style></head><body>
-<header><h1>EasyStumps Price Sheet</h1><p>$230 per guy per hour · $550 minimum</p></header>
+<header>
+  <h1>EasyStumps Price Sheet</h1>
+  <p id="sub">Step 1 of 4</p>
+  <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+</header>
 <main>
-<div class="card">
-<label>Crew size</label>
-<select id="crew"><option value="2">2 guys</option><option value="3" selected>3 guys</option><option value="4">4 guys</option><option value="5">5 guys</option><option value="6">6 guys</option><option value="7">7 guys</option></select>
-<div class="sat"><input type="checkbox" id="sat"><span>Saturday job ($835 per guy minimum)</span></div>
-<label>Hours on site</label><input id="hours" type="number" inputmode="decimal" value="4">
-<label>Round hours up to</label>
-<select id="round"><option value="0.5">Next half hour</option><option value="1">Next full hour</option><option value="0">No rounding</option></select>
-</div>
-<div class="card">
-<label>Dump or haul fee ($)</label><input id="dump" type="number" inputmode="decimal" value="0">
-<label>Permit fee ($)</label><input id="permit" type="number" inputmode="decimal" value="0">
-<label>Other, like a crane or rental ($)</label><input id="other" type="number" inputmode="decimal" value="0">
-</div>
-<div class="card total"><div>Total to quote</div><div class="big" id="total">$0</div><table id="lines"></table></div>
-<div class="card">
-<button type="button" class="cost-toggle" id="costToggle" aria-expanded="false">Job cost & profit <span class="chev" id="costChev">Show ▾</span></button>
-<div class="cost-body" id="costBody">
-<label>Crew on the job</label>
-<div class="crew-pick" id="costCrew">
-<button type="button" data-crew="c1" class="on">Crew 1<small>Randy, William, Kyle Dodge · $156/hr</small></button>
-<button type="button" data-crew="c2">Crew 2<small>Carter, Francisco, Mariano · $130/hr</small></button>
-<button type="button" data-crew="custom">Custom<small>Pick individual guys</small></button>
-</div>
-<div id="customPeople" class="people hidden">
-<label><input type="checkbox" data-person="randy"><span class="nm">Randy Hurst</span><span class="rt">$68.49/hr</span></label>
-<label><input type="checkbox" data-person="diego"><span class="nm">Diego Huerta</span><span class="rt">$55.35/hr</span></label>
-<label><input type="checkbox" data-person="carter"><span class="nm">Carter Foucault</span><span class="rt">$50.09/hr</span></label>
-<label><input type="checkbox" data-person="william"><span class="nm">William Webber</span><span class="rt">$47.46/hr</span></label>
-<label><input type="checkbox" data-person="francisco"><span class="nm">Francisco Pulido</span><span class="rt">$41.72/hr</span></label>
-<label><input type="checkbox" data-person="kyle"><span class="nm">Kyle Dodge</span><span class="rt">$40.42/hr</span></label>
-<label><input type="checkbox" data-person="mariano"><span class="nm">Mariano Ramirez</span><span class="rt">$37.82/hr</span></label>
-</div>
-<div class="sat"><input type="checkbox" id="diegoOn"><span>Add Diego (stump grinder)</span></div>
-<div id="diegoHoursWrap" class="hidden">
-<label>Diego hours</label><input id="diegoHours" type="number" inputmode="decimal" value="4">
-</div>
-<label>Overhead per crew-hour ($)</label><input id="overheadRate" type="number" inputmode="decimal" value="302">
-<p class="note" style="margin:6px 0 0">$104,649/month ÷ (21.67 days × 8 hrs) ÷ 2 crews = $302</p>
-<table id="costLines" style="margin-top:10px"></table>
-<div class="sugg">
-<div class="lbl">Suggested price (30% markup)</div>
-<div class="amt" id="suggMarkup">$0</div>
-<div class="alt" id="suggMargin">30% margin would be $0</div>
-</div>
-<p class="note" style="margin:12px 0 0">Costs worked out Dec 6, 2026 from payroll, workers' comp and expense data. Covers labor and overhead only. Assumes every paid hour is billed; at about 6.5 billed hrs/day the real cost is higher.</p>
-</div>
-</div>
-<div class="card"><b>Quick price chart</b> <span class="note">(before fees)</span><table id="chart"></table></div>
-<div class="card note">Count hours from arrival until cleanup is done. If unsure, round up. A Sacramento County encroachment permit is $365.75. Put the total into Jobber as the quote amount.</div>
+  <section class="step on" id="s1" data-step="1">
+    <div class="q">Who’s on this job?</div>
+    <p class="hint">Tap each guy who’s going. You can pick any mix.</p>
+    <div class="guys" id="guyPicks" role="group" aria-label="Crew"></div>
+    <div class="nav"><button type="button" class="next" id="n1" disabled>Continue</button></div>
+  </section>
+  <section class="step" id="s2" data-step="2">
+    <div class="q">How many hours?</div>
+    <p class="hint">Pick the hours you’ll charge, already rounded up.</p>
+    <div class="hr-grid" id="hrPicks" role="group" aria-label="Hours on the job"></div>
+    <div class="hours">
+      <button type="button" class="stepbtn" id="hrDown" aria-label="Half hour less">−</button>
+      <div class="val" id="hrVal">Hours</div>
+      <button type="button" class="stepbtn" id="hrUp" aria-label="Half hour more">+</button>
+    </div>
+    <div class="nav">
+      <button type="button" class="back" id="b2">Back</button>
+      <button type="button" class="next" id="n2" disabled>Continue</button>
+    </div>
+  </section>
+  <section class="step" id="s3" data-step="3">
+    <div class="q">Saturday overtime?</div>
+    <p class="hint">Time and a half on the guys’ pay only. Most weekday jobs can skip this.</p>
+    <div class="choice" role="group" aria-label="Saturday overtime">
+      <button type="button" id="satNo" class="on">Weekday<small>Regular pay</small></button>
+      <button type="button" id="satYes">Saturday overtime<small>Time and a half for the crew</small></button>
+    </div>
+    <div style="margin-top:14px">
+      <button type="button" class="chip" id="feeChip">+ Add fees</button>
+    </div>
+    <div class="fees" id="feeBox">
+      <button type="button" class="chip" id="permitChip" style="margin-top:4px">Sacramento permit · $365.75</button>
+      <label for="dump">Dump or haul fee ($)</label><input id="dump" type="number" inputmode="decimal" value="0">
+      <label for="permit">Permit fee ($)</label><input id="permit" type="number" inputmode="decimal" value="0">
+      <label for="other">Other, like a crane or rental ($)</label><input id="other" type="number" inputmode="decimal" value="0">
+    </div>
+    <div class="nav">
+      <button type="button" class="back" id="b3">Back</button>
+      <button type="button" class="next" id="n3">See the price</button>
+    </div>
+  </section>
+  <section class="step" id="s4" data-step="4">
+    <p class="recap" id="recap"></p>
+    <div class="price">
+      <div class="lbl" id="priceLbl">Price at 30% margin</div>
+      <div class="big" id="total">$0</div>
+    </div>
+    <div class="rate-card">
+      <div class="rate" id="hourRate">Crew cost per hour $0</div>
+      <div class="cap" id="rateCap">labor + business costs</div>
+      <table class="lines" id="costLines"></table>
+    </div>
+    <div class="margin-card">
+      <label for="marginPct">Profit margin %</label>
+      <input id="marginPct" type="number" inputmode="decimal" value="30" min="0" max="99" step="1">
+    </div>
+    <p class="foot">Put this price into Jobber as the quote amount. A Sacramento County encroachment permit is $365.75.</p>
+    <div class="nav">
+      <button type="button" class="back" id="b4">Back</button>
+      <button type="button" class="next" id="restart">Start over</button>
+    </div>
+  </section>
 </main>
 <script>
-const RATE=230,MIN=550,SAT=835;let g=3;
-const C1=156,C2=130,DIEGO=55,OH_DEFAULT=302;
-const PEOPLE={
-  randy:{name:"Randy Hurst",rate:68.49,crew:1},
-  diego:{name:"Diego Huerta",rate:55.35,crew:0},
-  carter:{name:"Carter Foucault",rate:50.09,crew:2},
-  william:{name:"William Webber",rate:47.46,crew:1},
-  francisco:{name:"Francisco Pulido",rate:41.72,crew:2},
-  kyle:{name:"Kyle Dodge",rate:40.42,crew:1},
-  mariano:{name:"Mariano Ramirez",rate:37.82,crew:2}
-};
+const OH=302,OT=1.5;
+const PEOPLE=[
+  {id:"randy",name:"Randy Hurst",short:"Randy",rate:68.49},
+  {id:"diego",name:"Diego Huerta",short:"Diego",rate:55.35},
+  {id:"carter",name:"Carter Foucault",short:"Carter",rate:50.09},
+  {id:"william",name:"William Webber",short:"William",rate:47.46},
+  {id:"francisco",name:"Francisco Pulido",short:"Francisco",rate:41.72},
+  {id:"kyle",name:"Kyle Dodge",short:"Kyle D",rate:40.42},
+  {id:"mariano",name:"Mariano Ramirez",short:"Mariano",rate:37.82}
+];
+const HOURS=[{h:2,label:"2 hours",sub:"Short job"},{h:4,label:"4 hours",sub:"Half day"},{h:6,label:"6 hours",sub:"Long job"},{h:8,label:"8 hours",sub:"Full day"}];
 const $=id=>document.getElementById(id),n=id=>Math.max(0,parseFloat($(id).value)||0),m=v=>"$"+Math.round(v).toLocaleString("en-US");
-let costCrew="c1",quoteTotal=0,billedH=0,feesAmt=0;
-function selectedPeople(){
-  const out=[];
-  document.querySelectorAll("#customPeople input[data-person]").forEach(cb=>{
-    if(cb.checked) out.push(PEOPLE[cb.dataset.person]);
+function formatPct(v){const s=String(Math.round(v*10)/10);return s.endsWith(".0")?s.slice(0,-2):s;}
+let step=1,picked=new Set(),h=null,sat=false;
+
+const guyBox=$("guyPicks");
+PEOPLE.forEach(p=>{
+  const b=document.createElement("button");
+  b.type="button";b.dataset.id=p.id;
+  b.innerHTML=p.name;
+  b.addEventListener("click",()=>{
+    if(picked.has(p.id)) picked.delete(p.id); else picked.add(p.id);
+    b.classList.toggle("on",picked.has(p.id));
+    $("n1").disabled=picked.size===0;
+    calc();
   });
-  return out;
+  guyBox.appendChild(b);
+});
+const hrBox=$("hrPicks");
+HOURS.forEach(p=>{
+  const b=document.createElement("button");
+  b.type="button";b.dataset.h=p.h;
+  b.innerHTML=p.label+"<small>"+p.sub+"</small>";
+  b.addEventListener("click",()=>{h=p.h;syncHrs();calc();});
+  hrBox.appendChild(b);
+});
+function syncHrs(){
+  document.querySelectorAll("#hrPicks button").forEach(x=>x.classList.toggle("on",h!==null && +x.dataset.h===h));
+  $("hrVal").textContent=h===null?"Hours":(h+" hr"+(h===1?"":"s"));
+  $("n2").disabled=h===null;
 }
-function laborAndCrews(){
-  if(costCrew==="c1") return {laborRate:C1,crews:1,label:"Crew 1 labor ($156/hr)"};
-  if(costCrew==="c2") return {laborRate:C2,crews:1,label:"Crew 2 labor ($130/hr)"};
-  const people=selectedPeople().filter(p=>!(p.crew===0 && $("diegoOn").checked));
+$("hrDown").addEventListener("click",()=>{h=Math.max(0.5,Math.round(((h||4)-0.5)*2)/2);syncHrs();calc();});
+$("hrUp").addEventListener("click",()=>{h=Math.min(24,Math.round(((h||4)+0.5)*2)/2);syncHrs();calc();});
+$("satNo").addEventListener("click",()=>{sat=false;$("satNo").classList.add("on");$("satYes").classList.remove("on");calc();});
+$("satYes").addEventListener("click",()=>{sat=true;$("satYes").classList.add("on");$("satNo").classList.remove("on");calc();});
+$("feeChip").addEventListener("click",()=>{const open=$("feeBox").classList.toggle("open");$("feeChip").classList.toggle("on",open);});
+$("permitChip").addEventListener("click",()=>{
+  const on=Math.abs(n("permit")-365.75)<0.01;
+  $("permit").value=on?"0":"365.75";
+  $("permitChip").classList.toggle("on",!on);
+  calc();
+});
+$("permit").addEventListener("input",()=>{$("permitChip").classList.toggle("on",Math.abs(n("permit")-365.75)<0.01);});
+
+function selectedPeople(){return PEOPLE.filter(p=>picked.has(p.id));}
+function go(s){
+  step=s;
+  document.querySelectorAll(".step").forEach(el=>el.classList.toggle("on",+el.dataset.step===s));
+  document.querySelectorAll("#dots i").forEach((el,i)=>el.classList.toggle("on",i<s));
+  $("sub").textContent=s===4?"Your price":("Step "+s+" of 4");
+  if(s===4) calc();
+  window.scrollTo(0,0);
+  window.__STEP__=s;
+}
+$("n1").addEventListener("click",()=>go(2));
+$("n2").addEventListener("click",()=>go(3));
+$("n3").addEventListener("click",()=>go(4));
+$("b2").addEventListener("click",()=>go(1));
+$("b3").addEventListener("click",()=>go(2));
+$("b4").addEventListener("click",()=>go(3));
+$("restart").addEventListener("click",()=>{
+  picked=new Set();h=null;sat=false;
+  document.querySelectorAll("#guyPicks button,#hrPicks button").forEach(x=>x.classList.remove("on"));
+  $("n1").disabled=true;$("n2").disabled=true;
+  $("hrVal").textContent="Hours";
+  $("satNo").classList.add("on");$("satYes").classList.remove("on");
+  $("feeBox").classList.remove("open");$("feeChip").classList.remove("on");
+  $("dump").value=0;$("permit").value=0;$("other").value=0;$("permitChip").classList.remove("on");
+  $("marginPct").value="30";
+  $("total").textContent="$0";$("recap").textContent="";$("costLines").innerHTML="";
+  $("hourRate").textContent="Crew cost per hour $0";
+  $("rateCap").textContent="labor + business costs";
+  $("priceLbl").textContent="Price at 30% margin";
+  window.__QUOTE__=null;window.__COST__=null;
+  go(1);
+});
+
+function calc(){
+  const people=selectedPeople();
+  if(!people.length||h===null){window.__QUOTE__=null;window.__COST__=null;return;}
   const laborRate=people.reduce((s,p)=>s+p.rate,0);
-  const has1=people.some(p=>p.crew===1),has2=people.some(p=>p.crew===2);
-  let crews= (has1?1:0)+(has2?1:0);
-  if(crews===0 && ($("diegoOn").checked || people.length)) crews=1;
-  const names=people.map(p=>p.name.split(" ")[0]).join(", ")||"none";
-  return {laborRate,crews,label:`Custom labor (${names})`};
-}
-function calc(){g=parseInt($("crew").value,10);
-const r=$("round").value,raw=n("hours");const h=r==="0.5"?Math.ceil(raw*2)/2:r==="1"?Math.ceil(raw):raw;
-const labor=RATE*g*h,sat=$("sat").checked,min=sat?Math.max(MIN,SAT*g):MIN,lf=Math.max(labor,min),fees=n("dump")+n("permit")+n("other");
-quoteTotal=lf+fees;billedH=h;feesAmt=fees;
-$("total").textContent=m(lf+fees);
-let t=`<tr><td>${g} guys × ${h} hrs × $230</td><td>${m(labor)}</td></tr>`;
-if(lf>labor)t+=`<tr><td>${sat?"Saturday minimum":"Job minimum"} applied</td><td>${m(lf)}</td></tr>`;
-if(fees>0)t+=`<tr><td>Fees</td><td>${m(fees)}</td></tr>`;$("lines").innerHTML=t;
-let c="<tr><td></td><td>1h</td><td>2h</td><td>4h</td><td>6h</td><td>8h</td></tr>";
-[2,3,4,5,6,7].forEach(k=>{c+=`<tr><td>${k} guys</td>`+[1,2,4,6,8].map(x=>`<td>${m(Math.max(RATE*k*x,MIN))}</td>`).join("")+"</tr>"});$("chart").innerHTML=c;
-calcCost();
-}
-function calcCost(){
-  const {laborRate,crews,label}=laborAndCrews();
-  const laborCost=laborRate*billedH;
-  const diegoOn=$("diegoOn").checked;
-  const diegoH=diegoOn?n("diegoHours"):0;
-  const diegoCost=diegoOn?DIEGO*diegoH:0;
-  const ohRate=n("overheadRate");
-  const overhead=ohRate*crews*billedH;
-  const jobCost=laborCost+diegoCost+overhead+feesAmt;
-  const profit=quoteTotal-jobCost;
-  const marginPct=quoteTotal>0?(profit/quoteTotal)*100:null;
-  const base=laborCost+diegoCost+overhead;
-  const markup=base*1.3+feesAmt;
-  const trueMargin=base/0.7+feesAmt;
-  let rows=`<tr><td>${label} × ${billedH} hrs</td><td>${m(laborCost)}</td></tr>`;
-  if(diegoOn) rows+=`<tr><td>Diego stump grinder ($55/hr × ${diegoH} hrs)</td><td>${m(diegoCost)}</td></tr>`;
-  rows+=`<tr><td>Overhead ($${ohRate}/hr × ${crews} crew${crews===1?"":"s"} × ${billedH} hrs)</td><td>${m(overhead)}</td></tr>`;
-  rows+=`<tr><td>Fees (pass-through)</td><td>${m(feesAmt)}</td></tr>`;
+  const laborHourly=sat?laborRate*OT:laborRate;
+  const hourRate=laborHourly+OH;
+  const fees=n("dump")+n("permit")+n("other");
+  const jobCost=hourRate*h+fees;
+  const raw=parseFloat($("marginPct").value);
+  const target=Number.isFinite(raw)?raw:NaN;
+  const valid=Number.isFinite(target)&&target<100;
+  const price=valid?jobCost/(1-target/100):null;
+  const names=people.map(p=>p.short).join(", ");
+  $("recap").textContent=names+" · "+h+" hr"+(h===1?"":"s")+" · "+(sat?"Saturday OT":"Weekday")+(fees>0?" · fees":"");
+  $("priceLbl").textContent=valid?("Price at "+formatPct(target)+"% margin"):"Price at margin";
+  $("total").textContent=price===null?"—":m(price);
+  $("hourRate").textContent="Crew cost per hour "+m(hourRate);
+  $("rateCap").textContent=sat?"labor at time and a half + business costs":"labor + business costs";
+  let rows=`<tr><td>${h} hr${h===1?"":"s"} × ${m(hourRate)}/hr</td><td>${m(hourRate*h)}</td></tr>`;
+  if(fees>0) rows+=`<tr><td>Fees</td><td>${m(fees)}</td></tr>`;
   rows+=`<tr><td><b>Total job cost</b></td><td><b>${m(jobCost)}</b></td></tr>`;
-  const pClass=profit<0?"neg":"";
-  rows+=`<tr><td>Profit at quoted price</td><td class="${pClass}">${m(profit)}</td></tr>`;
-  rows+=`<tr><td>Margin</td><td class="${pClass}">${marginPct===null?"—":(Math.round(marginPct*10)/10).toFixed(1)+"%"}</td></tr>`;
   $("costLines").innerHTML=rows;
-  $("suggMarkup").textContent=m(markup);
-  $("suggMargin").textContent="30% margin would be "+m(trueMargin);
+  window.__COST__={laborRate,laborHourly,oh:OH,hourRate,hours:h,sat,fees,jobCost,marginTarget:valid?target:null,price,people:people.map(p=>p.id)};
+  window.__QUOTE__=window.__COST__;
 }
-function setCrew(mode){
-  costCrew=mode;
-  document.querySelectorAll("#costCrew button").forEach(b=>b.classList.toggle("on",b.dataset.crew===mode));
-  $("customPeople").classList.toggle("hidden",mode!=="custom");
-  calc();
-}
-$("costToggle").addEventListener("click",()=>{
-  const open=$("costBody").classList.toggle("open");
-  $("costToggle").setAttribute("aria-expanded",open?"true":"false");
-  $("costChev").textContent=open?"Hide ▴":"Show ▾";
-});
-document.querySelectorAll("#costCrew button").forEach(b=>b.addEventListener("click",()=>setCrew(b.dataset.crew)));
-$("diegoOn").addEventListener("change",()=>{
-  $("diegoHoursWrap").classList.toggle("hidden",!$("diegoOn").checked);
-  if($("diegoOn").checked && !n("diegoHours")) $("diegoHours").value=String(billedH||n("hours")||4);
-  const diegoCb=document.querySelector('#customPeople input[data-person="diego"]');
-  if($("diegoOn").checked && diegoCb) diegoCb.checked=false;
-  calc();
-});
-document.querySelectorAll("input,select").forEach(e=>{e.addEventListener("input",calc);e.addEventListener("change",calc)});
-calc();
+document.querySelectorAll("input").forEach(e=>{e.addEventListener("input",calc);e.addEventListener("change",calc)});
+window.__go=go;
+window.__pick=ids=>{ids.forEach(id=>{const b=document.querySelector(`#guyPicks button[data-id="${id}"]`);if(b&&!picked.has(id)) b.click();});};
 </script></body></html>
