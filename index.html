@@ -106,7 +106,6 @@ table.lines td:last-child{text-align:right;font-weight:600}
       <button type="button" class="chip" id="feeChip">+ Add fees</button>
     </div>
     <div class="fees" id="feeBox">
-      <button type="button" class="chip" id="permitChip" style="margin-top:4px">Sacramento permit · $365.75</button>
       <label for="dump">Dump or haul fee ($)</label><input id="dump" type="number" inputmode="decimal" value="0">
       <label for="permit">Permit fee ($)</label><input id="permit" type="number" inputmode="decimal" value="0">
       <label for="other">Other, like a crane or rental ($)</label><input id="other" type="number" inputmode="decimal" value="0">
@@ -131,7 +130,7 @@ table.lines td:last-child{text-align:right;font-weight:600}
       <label for="marginPct">Profit margin %</label>
       <input id="marginPct" type="number" inputmode="decimal" value="30" min="0" max="99" step="1">
     </div>
-    <p class="foot">Put this price into Jobber as the quote amount. A Sacramento County encroachment permit is $365.75.</p>
+    <p class="foot">Put this price into Jobber as the quote amount.</p>
     <div class="nav">
       <button type="button" class="back" id="b4">Back</button>
       <button type="button" class="next" id="restart">Start over</button>
@@ -185,13 +184,6 @@ $("hrUp").addEventListener("click",()=>{h=Math.min(24,Math.round(((h||4)+0.5)*2)
 $("satNo").addEventListener("click",()=>{sat=false;$("satNo").classList.add("on");$("satYes").classList.remove("on");calc();});
 $("satYes").addEventListener("click",()=>{sat=true;$("satYes").classList.add("on");$("satNo").classList.remove("on");calc();});
 $("feeChip").addEventListener("click",()=>{const open=$("feeBox").classList.toggle("open");$("feeChip").classList.toggle("on",open);});
-$("permitChip").addEventListener("click",()=>{
-  const on=Math.abs(n("permit")-365.75)<0.01;
-  $("permit").value=on?"0":"365.75";
-  $("permitChip").classList.toggle("on",!on);
-  calc();
-});
-$("permit").addEventListener("input",()=>{$("permitChip").classList.toggle("on",Math.abs(n("permit")-365.75)<0.01);});
 
 function selectedPeople(){return PEOPLE.filter(p=>picked.has(p.id));}
 function go(s){
@@ -216,7 +208,7 @@ $("restart").addEventListener("click",()=>{
   $("hrVal").textContent="Hours";
   $("satNo").classList.add("on");$("satYes").classList.remove("on");
   $("feeBox").classList.remove("open");$("feeChip").classList.remove("on");
-  $("dump").value=0;$("permit").value=0;$("other").value=0;$("permitChip").classList.remove("on");
+  $("dump").value=0;$("permit").value=0;$("other").value=0;
   $("marginPct").value="30";
   $("total").textContent="$0";$("recap").textContent="";$("costLines").innerHTML="";
   $("hourRate").textContent="Crew cost per hour $0";
