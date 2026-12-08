@@ -138,7 +138,7 @@ table.lines td:last-child{text-align:right;font-weight:600}
   </section>
 </main>
 <script>
-const OH=302,OT=1.5;
+const OH=128,OT=1.5; // business costs per billed man-hour (Dec 7: $8,025 break-even - 6.5h field labor) / 45.5 billed man-hrs
 const PEOPLE=[
   {id:"randy",name:"Randy Hurst",short:"Randy",rate:68.49},
   {id:"diego",name:"Diego Huerta",short:"Diego",rate:55.35},
@@ -223,7 +223,7 @@ function calc(){
   if(!people.length||h===null){window.__QUOTE__=null;window.__COST__=null;return;}
   const laborRate=people.reduce((s,p)=>s+p.rate,0);
   const laborHourly=sat?laborRate*OT:laborRate;
-  const hourRate=laborHourly+OH;
+  const hourRate=laborHourly+OH*people.length;
   const fees=n("dump")+n("permit")+n("other");
   const jobCost=hourRate*h+fees;
   const raw=parseFloat($("marginPct").value);
