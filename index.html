@@ -118,7 +118,7 @@ table.lines td:last-child{text-align:right;font-weight:600}
   <section class="step" id="s4" data-step="4">
     <p class="recap" id="recap"></p>
     <div class="price">
-      <div class="lbl" id="priceLbl">Price at 30% margin</div>
+      <div class="lbl" id="priceLbl">Price at 20% margin</div>
       <div class="big" id="total">$0</div>
     </div>
     <div class="rate-card">
@@ -128,7 +128,7 @@ table.lines td:last-child{text-align:right;font-weight:600}
     </div>
     <div class="margin-card">
       <label for="marginPct">Profit margin %</label>
-      <input id="marginPct" type="number" inputmode="decimal" value="30" min="0" max="99" step="1">
+      <input id="marginPct" type="number" inputmode="decimal" value="20" min="0" max="99" step="1">
     </div>
     <p class="foot">Put this price into Jobber as the quote amount.</p>
     <div class="nav">
@@ -209,11 +209,11 @@ $("restart").addEventListener("click",()=>{
   $("satNo").classList.add("on");$("satYes").classList.remove("on");
   $("feeBox").classList.remove("open");$("feeChip").classList.remove("on");
   $("dump").value=0;$("permit").value=0;$("other").value=0;
-  $("marginPct").value="30";
+  $("marginPct").value="20";
   $("total").textContent="$0";$("recap").textContent="";$("costLines").innerHTML="";
   $("hourRate").textContent="Crew cost per hour $0";
   $("rateCap").textContent="labor + business costs";
-  $("priceLbl").textContent="Price at 30% margin";
+  $("priceLbl").textContent="Price at 20% margin";
   window.__QUOTE__=null;window.__COST__=null;
   go(1);
 });
